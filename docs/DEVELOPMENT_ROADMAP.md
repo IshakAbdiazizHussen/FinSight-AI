@@ -2,7 +2,7 @@
 
 Day 1: Project foundation and architecture.
 
-Day 2: Database models and migrations.
+Day 2: Database models and migrations implemented locally, pending owner review.
 
 Day 3: Authentication and authorization.
 

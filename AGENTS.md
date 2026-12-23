@@ -30,3 +30,11 @@ XSS and malicious document instructions. Never fabricate figures or silently
 combine currencies. Require explicit insufficient-evidence responses.
 Use accessible, responsive light and dark interfaces with reduced motion.
 Keep TLS verification enabled and local image overrides out of publication.
+
+For Day 2 the reviewed base is feature/database-engineering at 947bd28.
+Keep changes local on codex/day-2-database-engineering until owner approval.
+Follow docs/DATABASE_MIGRATIONS.md and DATABASE_PERMISSIONS.md. Test clean
+and upgrade paths on disposable PostgreSQL databases with scripts/database.sh
+test. Never reset volumes or run fixture rollback against persistent data.
+Keep migration credentials out of runtime settings. Membership role checks
+must precede tenant queries. Never count source and journal amounts together.
