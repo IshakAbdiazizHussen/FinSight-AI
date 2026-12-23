@@ -1,28 +1,46 @@
-# Day 1 · 23 December 2026
+# Day 2 · Database engineering
 
 ## Completed
 
-Baseline and feature head matched 8f803c8. Added the monorepo, locks, Compose,
-CI definition, documentation and test suite. All four containers were healthy
-with the local override described in DECISIONS.md. Both APIs and the page
-returned 200. Django checks, two Python tests, Ruff, frontend unit test,
-ESLint, TypeScript, Next production build and Playwright Chromium smoke passed.
-PostgreSQL 16.16 and vector 1.0.0 returned distance 5. Schema isolation passed.
-Generated secrets stayed ignored. Publication was authorized after local review.
+- Day 1 PR #1 merged at ab20470. Develop CI run 51308530507 passed at
+  947bd28. The database feature branch had the same commit.
+- PostgreSQL 16.16, vector 1.0.0 and btree_gist. Verified 24 financial and
+  six knowledge tables under two NOLOGIN owners. Runtime roles have no DDL.
+- Migrated the empty Day 1 volume after backup, then reran with no changes.
+  Restored the original backup separately and verified owners and distance 5.
+- Fresh and Day 1 fixture paths passed. Reversed and reapplied the clean
+  application migrations. Fourteen financial tests ran on each path (28 runs).
+  SQL role, vector, chunk, isolation and audit blocks also passed on both paths.
+  Repeated seeding preserved five sources, five journals and ten lines.
+- USD 40,000 income, 15,000 expenses, 25,000 net movement and 37.5% expense
+  ratio. No demo records were added to the persistent database.
+- Four Day 1 tests passed. Django checks, Ruff, ESLint, TypeScript, HTTP probes,
+  Compose health and indexed EXPLAIN checks passed. Extended CI for migrations.
 
 ## Pending
 
-Owner review before Day 2. Plan tenant-scoped models, migration
-ownership, constraints, runtime grants and rollback tests. Evaluate ESLint 10
-compatibility and Starlette test client migration before further frontend/API work.
+Owner review before merge or Day 3. Establish request identity,
+organization selection, membership checks and denial tests. Posting, reversal,
+approval execution, retrieval and RLS remain deferred. Validate concurrent
+posting and audit generation before accepting live financial writes.
 
 ## Failed
 
-No outstanding Day 1 test failures. Initial TLS, disk exhaustion, port conflict,
-lint and Django mock teardown errors were resolved for local verification.
-A clean standard backend build encountered an untrusted proxy certificate.
+No unresolved local test failures. Early development runs exposed an unwritable
+migration output directory and incomplete test harness paths. The rebuilt
+backend and complete harness passed both database scenarios.
 
 ## Blocked
 
-Independent clean reproduction awaits hosted CI. Approved visual references
-were absent. Defer detailed design to the frontend milestone.
+Hosted CI results will be recorded on the pull request. Visual references remain absent.
+Local builds use the trusted CA override and sanitized PostgreSQL image from
+Day 1. Starlette TestClient deprecation and ESLint 9 support need follow-up.
+
+## Local final qualification
+
+Confirmed migration login expiry within ten minutes. A SIGTERM during a
+disposable run left no migration roles or test databases. Repeated both
+database paths with narrower column privileges, pinned trigger paths and
+negative tests for approval writes, revision tampering, posted line edits,
+currency mismatch and privileged operations. Rebuilt Next.js and reran
+Chromium successfully. Restored the Day 1 archive into an isolated database.

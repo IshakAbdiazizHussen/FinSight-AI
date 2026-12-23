@@ -7,13 +7,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
       - run: sh scripts/init-env.sh
       - run: docker compose up --build --wait --wait-timeout 180
+      - run: sh scripts/database.sh migrate
+      - run: sh scripts/database.sh test
       - run: sh scripts/check.sh
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 24
       - working-directory: frontend

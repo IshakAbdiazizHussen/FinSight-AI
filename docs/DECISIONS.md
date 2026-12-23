@@ -37,3 +37,18 @@ The optional BuildKit ca secret supplies a trusted PEM bundle to pip and
 Node for this Cloud proxy only. Standard builds use default certificate
 stores. Never bypass certificate verification. The FastAPI container still
 listens on 8001. Use 127.0.0.1:8011 on the host.
+
+## Day 2
+
+Use one custom AbstractUser from the first migration. Membership points to
+a Django Group so permission definitions are reused without copying identities.
+Django migrations and versioned PostgreSQL SQL have disjoint owners. This
+avoids another ORM and lets pgvector enforce dimensions. PostgreSQL btree_gist
+supports inclusive fiscal exclusion by tenant. Composite FKs protect writes
+independently of ORM filtering. Keep 384 dimensions provisional and provider
+neutral. Use exact similarity for the small fixture corpus. Defer RLS until
+request context exists. See SECURITY_REQUIREMENTS.md for residual exposure.
+
+The two Day 1 CI runs passed on hosted runners. Pin checkout and setup-node
+to reviewed v5 revisions whose action metadata declares node24. Continue on
+ubuntu-latest and Node 24. Day 2 hosted execution awaits authorized publication.

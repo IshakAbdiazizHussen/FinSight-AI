@@ -3,9 +3,9 @@
 **See Beyond the Numbers.** Financial intelligence and decision support for
 businesses and finance teams. Founded by Ishak Abdiaziz Hussein.
 
-Day 1 delivers a development preview, two readiness APIs and an isolated
-PostgreSQL foundation. Financial workflows and AI answers are future milestones.
-See [scope](docs/PROJECT_SPECIFICATION.md), [architecture](docs/ARCHITECTURE.md),
+Day 2 adds the Django ledger and governance schema, knowledge metadata and
+vector storage. Authentication and business APIs remain future milestones.
+See [database operations](docs/DATABASE_MIGRATIONS.md), [ER diagrams](docs/DATABASE_ERD.md),
 [progress](docs/PROGRESS.md) and [roadmap](docs/DEVELOPMENT_ROADMAP.md).
 
 ## Local startup
@@ -19,6 +19,8 @@ sh scripts/init-env.sh  # once only, refuses to overwrite .env
 docker compose config -q
 docker compose up --build --wait --wait-timeout 180
 docker compose ps
+sh scripts/database.sh migrate
+sh scripts/database.sh test  # disposable databases on development or CI only
 sh scripts/check.sh
 ```
 
