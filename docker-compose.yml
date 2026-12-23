@@ -1,0 +1,54 @@
+x-app: &app
+  depends_on:
+    db:
+      condition: service_healthy
+x-health: &health
+  interval: 5s
+  timeout: 4s
+  retries: 12
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: finsight
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?initialize .env}
+      DJANGO_DB_PASSWORD: ${DJANGO_DB_PASSWORD:?initialize .env}
+      AI_DB_PASSWORD: ${AI_DB_PASSWORD:?initialize .env}
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ./db/init.sh:/docker-entrypoint-initdb.d/init.sh:ro
+    healthcheck:
+      <<: *health
+      test: ["CMD","pg_isready","-h","127.0.0.1","-d","finsight","-U","postgres"]
+  backend:
+    <<: *app
+    build: backend
+    environment:
+      DB_PASSWORD: ${DJANGO_DB_PASSWORD}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?initialize .env}
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      <<: *health
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/health/')"]
+  ai:
+    <<: *app
+    build: ai
+    environment:
+      DB_PASSWORD: ${AI_DB_PASSWORD}
+    ports: ["127.0.0.1:8011:8001"]
+    healthcheck:
+      <<: *health
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health')"]
+  frontend:
+    build: frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+      ai:
+        condition: service_healthy
+    ports: ["127.0.0.1:3000:3000"]
+    healthcheck:
+      <<: *health
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1))"]
+volumes:
+  data:
