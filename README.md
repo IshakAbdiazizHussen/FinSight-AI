@@ -1,26 +1,62 @@
-
-
 # FinSight AI
 
-See Beyond the Numbers.
+**See Beyond the Numbers.** Financial intelligence and decision support for
+businesses and finance teams. Founded by Ishak Abdiaziz Hussein.
 
-## About
-FinSight AI is an AI-powered financial intelligence
-and decision-support platform.
+Day 1 delivers a development preview, two readiness APIs and an isolated
+PostgreSQL foundation. Financial workflows and AI answers are future milestones.
+See [scope](docs/PROJECT_SPECIFICATION.md), [architecture](docs/ARCHITECTURE.md),
+[progress](docs/PROGRESS.md) and [roadmap](docs/DEVELOPMENT_ROADMAP.md).
 
-## Technology Stack
-- Next.js, React, TypeScript, Tailwind CSS
-- Python, Django, FastAPI
-- PostgreSQL, pgvector
-- LLMs, RAG, AI Agents
-- Docker, GitHub Actions
+## Local startup
 
-## Development
-14-day academic MVP development plan.
+Use a POSIX shell with Docker Engine, BuildKit, Compose v2, curl and OpenSSL.
+Allow several GB of free disk for image layers and memory for npm and Next builds.
+Run from the repository root.
 
-## Project Status
-Under development.
+```sh
+sh scripts/init-env.sh  # once only, refuses to overwrite .env
+docker compose config -q
+docker compose up --build --wait --wait-timeout 180
+docker compose ps
+sh scripts/check.sh
+```
 
-## Founder & Developer
-Ishak Abdiaziz Hussein
+Open http://127.0.0.1:3000/ and check http://127.0.0.1:8000/health/
+and http://127.0.0.1:8011/health. Database access stays inside Compose.
+To diagnose startup, run `docker compose logs --tail 50` locally and redact
+sensitive output before sharing. Use `docker compose down` to stop and
+`docker compose up -d --wait` to resume. Rebuild after edits.
+The named data volume persists. Keep the original ignored .env with it.
+Editing passwords there does not rotate existing database roles.
+Bootstrap SQL runs only on an empty data directory.
 
+Behind an enterprise TLS proxy, supply the trusted PEM bundle through
+a Compose override with a top-level secret named ca (file path to the bundle)
+and build.secrets set to [ca] for backend, ai and frontend. Never disable TLS.
+
+## Toolchain and tests
+
+Python 3.12, Django 5.2.20, DRF 3.18.3, Gunicorn 27.0.1, FastAPI 0.168.4,
+Pydantic 2.14.4, Uvicorn 0.58.0 and psycopg 3.3.10. Linux locks include
+pytest 9.2.0 and Ruff 0.17.8. Run `uv pip compile requirements.in -o requirements.lock`
+in each Python service only when updating dependencies. Use `ruff format .`
+and `ruff check .` there. The check script runs checks in the built containers.
+
+Node 24, npm 11, Next 16.5.3, React 19.3.1, TypeScript 5.9.3, Tailwind 4.3.5.
+The image runs npm ci, unit tests, ESLint, type checking and the production build.
+For local development stop the frontend container first, then run in frontend:
+
+```sh
+npm ci
+npm run format
+npm run lint
+npm test
+npm run build
+npm run dev
+```
+
+With the preview running, use `npx playwright install chromium` and
+`npx playwright test` in frontend for the browser smoke test.
+PostgreSQL 16 with vector is provided by pgvector/pgvector:pg16.
+Base image tags track patch releases. Application packages are locked.

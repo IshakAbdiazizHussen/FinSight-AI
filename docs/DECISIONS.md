@@ -1,0 +1,39 @@
+# Foundation decisions
+
+1. Use a monorepo so contract, test and service changes can be reviewed together.
+2. Use Django 5.2 LTS and DRF as the sole financial authority. Isolate AI workloads
+   in FastAPI to prevent duplicated business logic and authentication.
+3. Share PostgreSQL 16 for the academic MVP to keep operations simple.
+   Separate schemas and roles prevent direct knowledge access to financial tables.
+   Install vector once via bootstrap to avoid competing migrations.
+4. Use exact Linux Python locks and npm ci. Build Next standalone with temporary
+   dependencies to reduce disk usage. Use a development Compose stack with
+   non-root application processes and loopback ports. Rebuild after source edits.
+5. Keep readiness synchronous with short connection timeouts so dependency
+   outages surface as 503. Defer public deployment, production hardening,
+   provider choices and detailed design until their milestones.
+
+## Local verification exception
+
+Cloud Docker uses vfs, which duplicates layers on a constrained disk. The
+standard pgvector/pgvector:pg16 initialized the volume. For the combined run
+we exported its container filesystem without volumes and imported it as
+finsight-local-pg:16 with the PostgreSQL entrypoint, data path and command
+restored. An ignored docker-compose.override.yml selects that local image and
+mounts the host CA bundle at build time. This file is specific to this machine.
+Use the standard Compose file on a fresh development machine. Host port 8011
+avoids an existing binding on 8001.
+
+During qualification we retired the initial compact image after finding a
+Debian test certificate key. The replacement, finsight-local-pg:sanitized,
+excludes that pair and all mounted data. We checked regular files for the
+generated secrets and PostgreSQL data paths, and verified the GnuTLS library
+containing built-in key samples against Debian package metadata. Never push
+these local images. The database volume stays separate.
+
+The standard file uses the registry image and each service's own source
+directory. Generate .env from the template or inject the four variables.
+The optional BuildKit ca secret supplies a trusted PEM bundle to pip and
+Node for this Cloud proxy only. Standard builds use default certificate
+stores. Never bypass certificate verification. The FastAPI container still
+listens on 8001. Use 127.0.0.1:8011 on the host.
