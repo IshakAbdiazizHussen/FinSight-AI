@@ -198,7 +198,7 @@ function csv(rows: string[][]) {
 export default function Register({ page }: { page: number }) {
   const { metrics, title, headers, rows } = sample[page - 1];
   const [query, search] = useState("");
-  const [selected, pick] = useState(0);
+  const [picked, pick] = useState(0);
   const [statuses, update] = useState<Record<number, string>>({});
   const items = rows.map((r, i) =>
     statuses[i] ? [...r.slice(0, -1), statuses[i]] : r,
@@ -206,10 +206,23 @@ export default function Register({ page }: { page: number }) {
   const results = items.filter((r) =>
     r.join(" ").toLowerCase().includes(query.trim().toLowerCase()),
   );
-  const row = items[selected];
+  const row = results.includes(items[picked]) ? items[picked] : results[0];
+  const selected = items.indexOf(row);
   const change = (status: string) =>
     update({ ...statuses, [selected]: status });
-  const preview = sample[[1, 2, 2, 10][selected]];
+  const preview = [
+    sample[1],
+    {
+      headers: ["November cash flow", "USD"],
+      rows: [
+        ["Opening balance", "$47,470"],
+        ["Net inflow", "$34,950"],
+        ["Closing balance", "$82,420"],
+      ],
+    },
+    sample[2],
+    sample[10],
+  ][selected];
   const related = [0, 0, 0, 0, 0, 6, 5, 0, 1, 0, 1, 1, 14, 5, 12][page];
   return (
     <div className="stack">

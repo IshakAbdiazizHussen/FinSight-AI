@@ -15,7 +15,7 @@
   --label: #1b3338;
   --hover: #92d8bf25;
   --active: #486762;
-  font-size: clamp(14px, 0.84vw, 18px);
+  font-size: clamp(13px, 0.84vw, 18px);
   scroll-behavior: smooth;
 }
 :root.light {
@@ -434,8 +434,8 @@ footer {
     margin: 1rem auto;
   }
   .scene {
-    width: 125%;
-    top: 57%;
+    width: 108%;
+    top: 54%;
   }
   .coin {
     left: 11%;
@@ -474,5 +474,45 @@ footer {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto;
+  }
+}
+@media (max-width: 1000px) {
+  :root {
+    font-size: 14px;
+  }
+}
+@media (min-width: 951px) {
+  .home header {
+    position: fixed;
+    transition:
+      background 0.3s,
+      padding 0.3s;
+  }
+  .home header.floating {
+    top: 1rem;
+    left: 2.25vw;
+    width: 95.5vw;
+    border-radius: 4rem;
+    padding: 0.6rem 1.2rem;
+    background: var(--glass);
+    border: 1px solid var(--edge);
+    backdrop-filter: blur(18px);
+  }
+  .floating .brand {
+    font-size: 1.35rem;
+  }
+  .floating .primary {
+    border-radius: 2rem;
+  }
+}
+@media (max-width: 360px) {
+  .home header {
+    padding: 0.8rem;
+  }
+  .home .brand {
+    font-size: 15px;
+  }
+  .home .primary svg {
+    display: none;
   }
 }

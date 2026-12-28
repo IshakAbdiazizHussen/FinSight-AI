@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
-import { Brand, Theme } from "./ui";
+import { Brand, Theme, LandingHeader } from "./ui";
 import Story from "./story";
 export default function Home() {
   return (
     <main className="home">
-      <header>
+      <LandingHeader>
         <Brand />
         <nav>
           {["Solutions", "Our tech", "Intelligence", "Analytics"].map(
@@ -22,7 +22,7 @@ export default function Home() {
             Open Dashboard <ArrowUpRight />
           </Link>
         </div>
-      </header>
+      </LandingHeader>
       <section id="scene1" className="hero">
         <div className="scene">
           <b className="coin">$</b>

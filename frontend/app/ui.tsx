@@ -31,3 +31,14 @@ export function Theme() {
     </button>
   );
 }
+
+export function LandingHeader({ children }: { children: React.ReactNode }) {
+  const [floating, setFloating] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setFloating(window.scrollY > 60);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return <header className={floating ? "floating" : ""}>{children}</header>;
+}
