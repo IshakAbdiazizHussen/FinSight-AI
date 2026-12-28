@@ -44,3 +44,9 @@ database paths with narrower column privileges, pinned trigger paths and
 negative tests for approval writes, revision tampering, posted line edits,
 currency mismatch and privileged operations. Rebuilt Next.js and reran
 Chromium successfully. Restored the Day 1 archive into an isolated database.
+
+## Frontend-first branch
+
+Implemented the landing story, mock sign-in, responsive dashboard and 15 sample views. Data, exports, assistant responses and review previews run entirely in the browser or build from static fixtures. Pending separate approval are service integration and authenticated access. No backend changes in this phase.
+
+Local checks passed with Node 24. Production compilation, type checking, lint, one React test and six Chromium tests passed. Browser coverage includes all 15 views at 1440, 820 and 390 pixels, plus a demo login, themes, search, a local review, a visual answer and filtered reports. Other browsers and hosted CI remain unverified.

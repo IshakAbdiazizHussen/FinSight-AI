@@ -52,3 +52,7 @@ request context exists. See SECURITY_REQUIREMENTS.md for residual exposure.
 The two Day 1 CI runs passed on hosted runners. Pin checkout and setup-node
 to reviewed v5 revisions whose action metadata declares node24. Continue on
 ubuntu-latest and Node 24. Day 2 hosted execution awaits authorized publication.
+
+## Frontend-first reference implementation
+
+Use the supplied dark screenshots for composition and the archived light screenshots for the alternate palette. The archive names the interactive reference FinSight_Visual_Assistant_Charts_Fixed.html. Reuse its vector artwork and synthetic registers, rendering them with React and Recharts. Each workspace view has a URL. The top navigation selects the first view of each group. Demo routes are public, isolated from all service credentials and independent of the paused authentication work.
