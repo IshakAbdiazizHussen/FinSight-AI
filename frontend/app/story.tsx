@@ -39,7 +39,7 @@ export default function Story() {
         </Link>
       </section>
       <section className="story" id="scene3">
-        <small>Intelligence</small>
+        <small>Intelligence · Synthetic demo</small>
         <h2>Financial clarity, built into every decision.</h2>
         <p>
           Our financial intelligence connects complex records with supporting
@@ -65,7 +65,7 @@ export default function Story() {
         </div>
       </section>
       <section className="story" id="scene4">
-        <small>Financial intelligence</small>
+        <small>Financial intelligence · Demo</small>
         <h2>Evidence-backed clarity for every financial decision.</h2>
         <div className="grid">
           <article className="panel">
@@ -96,7 +96,7 @@ export default function Story() {
         </div>
       </section>
       <section className="story" id="scene5">
-        <small>Our solutions</small>
+        <small>Our solutions · Demo</small>
         <h2>Your System Growth at a Glance</h2>
         <div className="grid three">
           {products.map(

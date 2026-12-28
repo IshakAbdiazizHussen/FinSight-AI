@@ -75,7 +75,7 @@ export default function Assistant() {
   return (
     <div className="grid chat">
       <Panel title="FinSight conversation" icon={Sparkle}>
-        <p>Interactive demo · Local sample answers</p>
+        <p>Demo · Simulated AI answers from synthetic data</p>
         <div className="log" aria-live="polite" ref={log}>
           {!history.length && !pending && (
             <p>Ask about cash flow, spending or reviews.</p>

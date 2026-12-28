@@ -334,3 +334,47 @@ progress {
     grid-template-columns: 1fr;
   }
 }
+.shell a[aria-current] {
+  transition: none;
+}
+.rail :focus-visible,
+.shell header :focus-visible {
+  outline-offset: -3px;
+}
+.notice {
+  border-left: 2px solid var(--accent);
+  padding-left: 0.75rem;
+  margin-top: 1rem;
+  color: var(--ink);
+}
+@media (min-width: 1201px) and (max-width: 1550px) {
+  .shell {
+    padding: 16px 18px;
+    gap: 12px;
+  }
+  .shell .workspace {
+    padding: 18px;
+  }
+  .overview {
+    gap: 12px;
+  }
+  .overview .panel {
+    padding: 15px;
+  }
+  .overview .panel h2 {
+    margin-bottom: 13px;
+  }
+  .overview .panel:nth-child(-n + 2) {
+    min-height: 0;
+  }
+  .overview .metric {
+    font-size: 2.48rem;
+  }
+  .overview td,
+  .overview th {
+    padding: 11px 5px;
+  }
+  .workspace > p {
+    margin: 3px 0 16px;
+  }
+}

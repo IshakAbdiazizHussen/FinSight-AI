@@ -188,8 +188,13 @@ function csv(rows: string[][]) {
     "data:text/csv;charset=utf-8," +
     encodeURIComponent(
       rows
-        .map((row) =>
-          row.map((cell) => '"' + cell.replaceAll('"', '""') + '"').join(","),
+        .map((row, index) =>
+          [
+            ...row,
+            index === 0 ? "Data source" : "FinSight demo - synthetic data",
+          ]
+            .map((cell) => '"' + cell.replaceAll('"', '""') + '"')
+            .join(","),
         )
         .join("\r\n"),
     )
@@ -249,7 +254,10 @@ export default function Register({ page }: { page: number }) {
               page === 6 ? "Filter evidence by keyword" : "Search records"
             }
           />
-          <a download={title + ".csv"} href={csv([headers, ...results])}>
+          <a
+            download={"FinSight-demo-" + title + ".csv"}
+            href={csv([headers, ...results])}
+          >
             <Download />
             Export CSV
           </a>
@@ -311,7 +319,7 @@ export default function Register({ page }: { page: number }) {
             <>
               <Table headers={preview.headers} rows={preview.rows} />
               <a
-                download={row[0] + ".csv"}
+                download={"FinSight-demo-" + row[0] + ".csv"}
                 href={csv([preview.headers, ...preview.rows])}
               >
                 Download {row[0]} ↓
@@ -321,6 +329,12 @@ export default function Register({ page }: { page: number }) {
           {page === 6 && (
             <p>
               “{row[0]}” — {row[1]}, p. {row[2]}
+            </p>
+          )}
+          {[1, 8, 10, 13].includes(page) && (
+            <p className="notice">
+              Demo only · Actions change this preview locally. No records,
+              approvals or payments are sent or saved.
             </p>
           )}
           <div className="row actions">
@@ -363,7 +377,7 @@ export default function Register({ page }: { page: number }) {
             )}
           </div>
           {statuses[selected] && (
-            <p role="status">Demo updated locally · {statuses[selected]}</p>
+            <p role="status">Simulated result · {statuses[selected]}</p>
           )}
         </Panel>
       )}

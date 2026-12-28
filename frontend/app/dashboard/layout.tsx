@@ -1,13 +1,55 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { LogOut, PanelLeft } from "lucide-react";
 import { Brand, Theme } from "../ui";
 import { pages, groups, url } from "./navigation";
-import "./dashboard.css";
+
 export default function Dashboard({ children }: { children: React.ReactNode }) {
   const [open, toggle] = useState(false);
+  const rail = useRef<HTMLElement>(null);
+  const opener = useRef<HTMLElement>(null);
+  const main = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const mobile = matchMedia("(max-width: 760px)");
+    const drawer = rail.current!,
+      header = opener.current!,
+      workspace = main.current!;
+    const button = header.querySelector("button")!;
+    const first = drawer.querySelector("button")!;
+    const links = drawer.querySelectorAll("a");
+    const last = links[links.length - 1];
+    function sync() {
+      header.inert = workspace.inert = mobile.matches;
+      if (mobile.matches) first.focus();
+    }
+    function keyboard(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        toggle(false);
+        return;
+      }
+      if (!mobile.matches || e.key !== "Tab") return;
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+    sync();
+    mobile.addEventListener("change", sync);
+    document.addEventListener("keydown", keyboard);
+    return () => {
+      mobile.removeEventListener("change", sync);
+      document.removeEventListener("keydown", keyboard);
+      header.inert = workspace.inert = false;
+      if (mobile.matches) button.focus();
+    };
+  }, [open]);
   const path = usePathname();
   const current = pages.findIndex((_, i) => url(i) === path);
   const { name, icon: Icon } = pages[current] || pages[0];
@@ -25,7 +67,7 @@ export default function Dashboard({ children }: { children: React.ReactNode }) {
   );
   return (
     <div className={"shell " + (open ? "expanded" : "")}>
-      <header>
+      <header ref={opener}>
         <div className="row">
           {trigger}
           <Brand />
@@ -62,11 +104,12 @@ export default function Dashboard({ children }: { children: React.ReactNode }) {
       {open && (
         <button
           className="shade"
+          tabIndex={-1}
           aria-label="Close sidebar"
           onClick={() => toggle(false)}
         />
       )}
-      <nav className="rail" aria-label="Workspace">
+      <nav ref={rail} className="rail" aria-label="Workspace">
         {trigger}
         {groups.map(([section, start], i) => (
           <div key={section}>
@@ -88,12 +131,12 @@ export default function Dashboard({ children }: { children: React.ReactNode }) {
           </div>
         ))}
       </nav>
-      <main className="workspace">
+      <main ref={main} className="workspace">
         <h1>
           <Icon />
           {name}
         </h1>
-        <p>FinSight workspace · Illustrative prototype data</p>
+        <p>FinSight workspace · Demo · Synthetic financial data</p>
         {children}
       </main>
     </div>

@@ -28,9 +28,9 @@ export default function Home() {
           <b className="coin">$</b>
           <b className="coin right">AI</b>
           <div className="proof">
-            <small>Verified intelligence</small>
+            <small>Demo intelligence</small>
             <pre>
-              {"LEDGER  /  RAG\nSOURCE  /  VERIFIED\nMODE    /  READ ONLY"}
+              {"LEDGER  /  RAG\nSOURCE  /  SYNTHETIC\nMODE    /  READ ONLY"}
             </pre>
           </div>
         </div>
@@ -52,7 +52,11 @@ export default function Home() {
       <aside>
         {["Home", "Vision", "Intelligence", "Analytics", "Solutions"].map(
           (x, i) => (
-            <a key={x} aria-label={x} href={"#scene" + (i + 1)}>
+            <a
+              key={x}
+              aria-label={String(i + 1) + " " + x}
+              href={"#scene" + (i + 1)}
+            >
               {i + 1}
             </a>
           ),
