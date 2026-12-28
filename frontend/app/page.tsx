@@ -1,24 +1,67 @@
+import Link from "next/link";
+import { ArrowUpRight, ArrowDown } from "lucide-react";
+import { Brand, Theme } from "./ui";
+import Story from "./story";
 export default function Home() {
   return (
-    <main className="grid min-h-screen place-items-center bg-slate-50 px-6 text-slate-950 dark:bg-slate-950 dark:text-white">
-      <section>
-        <p className="mb-8 flex items-end gap-1 font-semibold">
-          <span aria-hidden className="flex items-end gap-1 pr-2 text-teal-500">
-            <i className="h-3 w-1.5 bg-current" />
-            <i className="h-5 w-1.5 bg-current" />
-            <i className="h-7 w-1.5 bg-current" />
-          </span>
-          FinSight AI
-        </p>
-        <h1 className="text-5xl font-semibold tracking-tight sm:text-7xl">
-          See Beyond
+    <main className="home">
+      <header>
+        <Brand />
+        <nav>
+          {["Solutions", "Our tech", "Intelligence", "Analytics"].map(
+            (name, i) => (
+              <a key={name} href={"#scene" + [5, 2, 3, 4][i]}>
+                {name}
+              </a>
+            ),
+          )}
+        </nav>
+        <div className="row">
+          <Theme />
+          <Link className="primary" href="/dashboard">
+            Open Dashboard <ArrowUpRight />
+          </Link>
+        </div>
+      </header>
+      <section id="scene1" className="hero">
+        <div className="scene">
+          <b className="coin">$</b>
+          <b className="coin right">AI</b>
+          <div className="proof">
+            <small>Verified intelligence</small>
+            <pre>
+              {"LEDGER  /  RAG\nSOURCE  /  VERIFIED\nMODE    /  READ ONLY"}
+            </pre>
+          </div>
+        </div>
+        <div className="headline">
+          <small>Financial intelligence</small>
+          <h1>See Beyond the Numbers</h1>
+        </div>
+        <div className="caption">
+          Financial clarity.
           <br />
-          the Numbers.
-        </h1>
-        <p className="mt-6 text-slate-600 dark:text-slate-300">
-          Financial intelligence and decision support · Development preview
-        </p>
+          Powered by evidence,
+          <br />
+          data and intelligent analysis.
+        </div>
+        <a className="hint" href="#scene2">
+          <ArrowDown /> Scroll to explore
+        </a>
       </section>
+      <aside>
+        {["Home", "Vision", "Intelligence", "Analytics", "Solutions"].map(
+          (x, i) => (
+            <a key={x} aria-label={x} href={"#scene" + (i + 1)}>
+              {i + 1}
+            </a>
+          ),
+        )}
+      </aside>
+      <Story />
+      <footer>
+        FinSight AI · Development preview <Link href="/login">Sign in ↗</Link>
+      </footer>
     </main>
   );
 }
