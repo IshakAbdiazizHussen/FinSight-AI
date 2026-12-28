@@ -62,3 +62,11 @@ With the preview running, use `npx playwright install chromium` and
 `npx playwright test` in frontend for the browser smoke test.
 PostgreSQL 16 with vector is provided by pgvector/pgvector:pg16.
 Base image tags track patch releases. Application packages are locked.
+
+## Frontend-only preview
+
+Use Node 24 in `frontend/`. Run `npm ci` then `npm run dev -- --hostname 127.0.0.1`. Visit `/`, `/login` or `/dashboard`. The six navigation groups open their first workspace view. Expand the sidebar to see all 15. The demo is open to everyone who can reach the frontend. Use only the prefilled fictional details. No authentication request is sent. Keep this server private.
+
+Theme preference stays in browser storage. Search, CSV downloads, review actions and assistant replies run locally. Changes to sample records reset when leaving a view. KPI totals describe illustrative periods and remain fixed. The reports and assistant use sample figures independent of the database fixtures. There is no live inference, file ingestion, account provisioning or financial posting.
+
+Run `npm test`, `npm run lint` and `npm run build`. With the frontend running and Playwright Chromium installed, run `npx playwright test`. Set FRONTEND_URL for a different test origin.

@@ -1,0 +1,156 @@
+[
+  {
+    "title": "Transaction register",
+    "metrics": ["Posted · 124", "Pending · 8", "Net receipts · $34,950"],
+    "headers": ["Reference", "Date", "Description", "Amount", "Status"],
+    "rows": [
+      ["JE-001", "Nov 24", "Customer receipt", "$18,420", "Posted"],
+      ["JE-002", "Nov 25", "Vendor payment", "−$7,510", "Posted"],
+      ["JE-003", "Nov 26", "Office supplies", "−$450", "Pending"],
+      ["JE-004", "Nov 27", "Service revenue", "$2,800", "Draft"]
+    ]
+  },
+  {
+    "title": "Chart of accounts",
+    "metrics": ["Assets · $97,020", "Liabilities · $8,650", "Equity · $88,370"],
+    "headers": ["Code", "Account", "Type", "Debit balance", "Credit balance"],
+    "rows": [
+      ["1000", "Operating cash", "Asset", "$82,420", "—"],
+      ["1100", "Receivables", "Asset", "$14,600", "—"],
+      ["2000", "Payables", "Liability", "—", "$8,650"],
+      ["3000", "Equity", "Equity", "—", "$88,370"]
+    ]
+  },
+  {
+    "title": "Budget monitoring",
+    "metrics": ["Cash · $82,420", "Net inflow · $34,950", "Budget used · 85%"],
+    "headers": ["Category", "Budget", "Actual", "Remaining"],
+    "rows": [
+      ["Operations", "$30,000", "$27,500", "$2,500"],
+      ["Supplies", "$4,000", "$3,450", "$550"],
+      ["Technology", "$6,000", "$3,050", "$2,950"]
+    ]
+  },
+  {
+    "title": "Counterparty directory",
+    "metrics": ["Customers · 12", "Suppliers · 8", "Receivables · $14,600"],
+    "headers": ["Name", "Type", "Balance", "Status"],
+    "rows": [
+      ["Atlas Trading", "Customer", "$9,600", "Active"],
+      ["Horizon Services", "Customer", "$5,000", "Active"],
+      ["Northstar Supplies", "Supplier", "$8,650", "Active"]
+    ]
+  },
+  {
+    "title": "Document library",
+    "metrics": ["Documents · 248", "Indexed · 236", "Pending · 12"],
+    "headers": ["Document", "Category", "Pages", "Status"],
+    "rows": [
+      ["Expense policy.pdf", "Policy", "12", "Indexed"],
+      ["Invoice 001.pdf", "Invoice", "2", "Review"],
+      ["Finance handbook.pdf", "Policy", "24", "Indexed"]
+    ]
+  },
+  {
+    "title": "Evidence search",
+    "metrics": ["Passages · 1,840", "Sources · 236", "Access · Scoped"],
+    "headers": ["Passage", "Source", "Page", "Relevance"],
+    "rows": [
+      [
+        "Expenses above $500 require approval",
+        "Expense policy.pdf",
+        "2",
+        "96%"
+      ],
+      ["Retain supporting invoices", "Finance handbook.pdf", "8", "91%"],
+      ["Review monthly budget variance", "Finance handbook.pdf", "12", "86%"]
+    ]
+  },
+  {
+    "title": "AI assistant",
+    "metrics": ["Tools · Read only", "Evidence · Required", "Mode · Demo"],
+    "headers": ["Suggested question", "Evidence"],
+    "rows": [
+      ["What is available cash?", "Operating cash ledger"],
+      ["Why is spending below budget?", "Budget variance report"],
+      ["What needs approval?", "Review queue"]
+    ]
+  },
+  {
+    "title": "Insights and alerts",
+    "metrics": ["Open · 3", "High priority · 1", "Resolved · 12"],
+    "headers": ["Alert", "Priority", "Evidence", "Status"],
+    "rows": [
+      ["Missing invoice", "High", "JE-003", "Open"],
+      ["Budget nearing limit", "Medium", "Operations budget", "Review"],
+      ["Duplicate reference check", "Low", "JE-004", "Open"]
+    ]
+  },
+  {
+    "title": "Report center",
+    "metrics": ["Available · 4", "Period · November", "Currency · USD"],
+    "headers": ["Report", "Period", "Status"],
+    "rows": [
+      ["Trial balance", "November", "Ready"],
+      ["Cash flow", "November", "Ready"],
+      ["Budget variance", "November", "Ready"],
+      ["Audit summary", "November", "Ready"]
+    ]
+  },
+  {
+    "title": "Approval queue",
+    "metrics": ["Pending · 3", "Approved · 12", "Rejected · 1"],
+    "headers": ["Request", "Submitted by", "Amount", "Status"],
+    "rows": [
+      ["JE-003", "Finance officer", "$450", "Pending"],
+      ["JE-004", "Finance officer", "$2,800", "Draft"],
+      ["DOC-012", "Analyst", "—", "Pending"]
+    ]
+  },
+  {
+    "title": "Audit events",
+    "metrics": ["Events · 48", "Actors · 4", "Mode · Read only"],
+    "headers": ["Time", "Actor", "Action", "Reference"],
+    "rows": [
+      ["09:15", "Finance officer", "Journal posted", "JE-001"],
+      ["10:20", "Reviewer", "Approval recorded", "JE-002"],
+      ["11:05", "Analyst", "Document searched", "DOC-012"]
+    ]
+  },
+  {
+    "title": "Users and roles",
+    "metrics": ["Users · 4", "Roles · 4", "Access · Scoped"],
+    "headers": ["User", "Role", "Scope", "Status"],
+    "rows": [
+      ["Demo admin", "Administrator", "Organization", "Active"],
+      ["Demo officer", "Finance officer", "Ledger", "Active"],
+      ["Demo analyst", "Analyst", "Read only", "Active"],
+      ["Demo reviewer", "Reviewer", "Approvals", "Active"]
+    ]
+  },
+  {
+    "title": "Source connections",
+    "metrics": ["Sources · 3", "Validated · 2", "Pending · 1"],
+    "headers": ["Source", "Type", "Last check", "Status"],
+    "rows": [
+      ["Synthetic ledger", "CSV", "Nov 27", "Validated"],
+      ["Policy library", "PDF", "Nov 27", "Validated"],
+      ["Budget import", "CSV", "Nov 26", "Pending"]
+    ]
+  },
+  {
+    "title": "Governance policies",
+    "metrics": [
+      "AI · Read only",
+      "Posting · Human approval",
+      "Audit · Enabled"
+    ],
+    "headers": ["Policy", "Setting", "Status"],
+    "rows": [
+      ["AI tool access", "Read only", "Enforced"],
+      ["Document access", "Role scoped", "Enforced"],
+      ["Journal posting", "Human approval", "Enforced"],
+      ["Audit retention", "Append only", "Enforced"]
+    ]
+  }
+]
