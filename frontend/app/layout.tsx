@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./journey.css";
 import "./dashboard/dashboard.css";
 import Network from "./network";
 

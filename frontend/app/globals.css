@@ -202,7 +202,7 @@ p {
   transform: translate(-50%, -50%);
   width: min(100vw, 160svh);
   aspect-ratio: 1.6;
-  background: url(/bank.svg) center/contain no-repeat;
+
   container-type: inline-size;
 }
 .headline {
@@ -303,32 +303,6 @@ pre {
 }
 .home aside a:hover {
   background: var(--active);
-}
-.story {
-  max-width: 1450px;
-  margin: auto;
-  min-height: 85svh;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 2rem;
-  padding: 6rem 6%;
-}
-.story h2 {
-  font-size: clamp(2rem, 4vw, 4.5rem);
-  font-weight: 500;
-  line-height: 1.04;
-  letter-spacing: -0.045em;
-  max-width: 20em;
-}
-.story p {
-  max-width: 52ch;
-}
-.story .grid {
-  width: 100%;
-  text-align: left;
 }
 footer {
   display: flex;

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
 import { Brand, Theme, LandingHeader } from "./ui";
-import Story from "./story";
+import { Story, Solutions } from "./story";
+import Journey from "./journey";
 export default function Home() {
   return (
-    <main className="home">
+    <Journey>
       <LandingHeader>
         <Brand />
         <nav>
@@ -23,34 +24,43 @@ export default function Home() {
           </Link>
         </div>
       </LandingHeader>
-      <section id="scene1" className="hero">
-        <div className="scene">
-          <b className="coin">$</b>
-          <b className="coin right">AI</b>
-          <div className="proof">
-            <small>Demo intelligence</small>
-            <pre>
-              {"LEDGER  /  RAG\nSOURCE  /  SYNTHETIC\nMODE    /  READ ONLY"}
-            </pre>
+      <section id="story">
+        <div className="stage">
+          <div id="scene1" className="hero">
+            <div className="scene">
+              <div className="camera" aria-hidden="true" />
+              <b className="coin">$</b>
+              <b className="coin right">AI</b>
+              <div className="proof">
+                <small>Demo intelligence</small>
+                <pre>
+                  {"LEDGER  /  RAG\nSOURCE  /  SYNTHETIC\nMODE    /  READ ONLY"}
+                </pre>
+              </div>
+            </div>
+            <div className="headline">
+              <small>Financial intelligence</small>
+              <h1>See Beyond the Numbers</h1>
+            </div>
+            <div className="caption">
+              Financial clarity.
+              <br />
+              Powered by evidence,
+              <br />
+              data and intelligent analysis.
+            </div>
+            <a className="hint" href="#scene2">
+              <ArrowDown /> Scroll to explore
+            </a>
+          </div>
+          <Story />
+          <div className="meter" aria-hidden="true">
+            <i />
           </div>
         </div>
-        <div className="headline">
-          <small>Financial intelligence</small>
-          <h1>See Beyond the Numbers</h1>
-        </div>
-        <div className="caption">
-          Financial clarity.
-          <br />
-          Powered by evidence,
-          <br />
-          data and intelligent analysis.
-        </div>
-        <a className="hint" href="#scene2">
-          <ArrowDown /> Scroll to explore
-        </a>
       </section>
       <aside>
-        {["Home", "Vision", "Intelligence", "Analytics", "Solutions"].map(
+        {["Hero", "Vision", "Intelligence", "Analytics", "Solutions"].map(
           (x, i) => (
             <a
               key={x}
@@ -62,10 +72,10 @@ export default function Home() {
           ),
         )}
       </aside>
-      <Story />
+      <Solutions />
       <footer>
         FinSight AI · Development preview <Link href="/login">Sign in ↗</Link>
       </footer>
-    </main>
+    </Journey>
   );
 }
