@@ -324,9 +324,6 @@ export function Solutions() {
           </div>
         ))}
       </div>
-      <Link className="primary" href="/login">
-        Sign in to demo ↗
-      </Link>
     </section>
   );
 }
