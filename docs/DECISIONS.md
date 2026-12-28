@@ -56,3 +56,7 @@ ubuntu-latest and Node 24. Day 2 hosted execution awaits authorized publication.
 ## Frontend-first reference implementation
 
 Use the supplied dark screenshots for composition and the archived light screenshots for the alternate palette. The archive names the interactive reference FinSight_Visual_Assistant_Charts_Fixed.html. Reuse its vector artwork and synthetic registers, rendering them with React and Recharts. Each workspace view has a URL. The top navigation selects the first view of each group. Demo routes are public, isolated from all service credentials and independent of the paused authentication work.
+
+## Cinematic scroll rendering
+
+Use the previous and current normalized progress to update only the stages crossed, including the exit state in either direction. Reset the cached progress when measuring the stage. Read Solutions geometry before writing transforms and text. Keep the approved artwork, blur, timeline and motion preferences intact. Compare browser callback timing separately from screen recording and qualify smoothness on physical hardware before release.

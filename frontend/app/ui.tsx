@@ -35,7 +35,13 @@ export function Theme() {
 export function LandingHeader({ children }: { children: React.ReactNode }) {
   const [floating, setFloating] = useState(false);
   useEffect(() => {
-    const onScroll = () => setFloating(window.scrollY > 60);
+    let above = false;
+    const onScroll = () => {
+      const next = window.scrollY > 60;
+      if (above === next) return;
+      above = next;
+      setFloating(next);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);

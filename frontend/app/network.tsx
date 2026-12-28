@@ -39,8 +39,11 @@ export default function Network() {
           }
           for (let j = i + 1; j < points.length; j++) {
             const b = points[j],
-              distance = Math.hypot(a.x - b.x, a.y - b.y);
-            if (distance >= 170) continue;
+              dx = a.x - b.x,
+              dy = a.y - b.y,
+              squared = dx * dx + dy * dy;
+            if (squared >= 170 * 170) continue;
+            const distance = Math.sqrt(squared);
             ctx.strokeStyle =
               "rgba(26,130,119," + (1 - distance / 170) * 0.22 + ")";
             ctx.lineWidth = 0.8;

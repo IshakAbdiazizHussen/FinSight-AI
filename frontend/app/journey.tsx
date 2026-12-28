@@ -47,7 +47,14 @@ function install(root: HTMLElement) {
     range = 1,
     zoom = 0.65;
   const money = new Intl.NumberFormat("en-US");
+  // Include both endpoints so jumps and reverse scrolling paint the final state.
+  let previous = -1;
   function paint(p: number) {
+    const first = previous < 0;
+    const low = Math.min(previous, p),
+      high = Math.max(previous, p);
+    const changed = previous !== p;
+    previous = p;
     const v = ease(segment(p, 0.05, 0.7)),
       h = segment(p, 0.02, 0.1),
       f = segment(p, 0.02, 0.2);
@@ -59,65 +66,81 @@ function install(root: HTMLElement) {
       "px) scale(" +
       (1 + zoom * v) +
       ")";
-    layer(headline, 1 - h);
-    headline.style.transform =
-      "translateY(" + -80 * h + "px) scale(" + (1 + 0.12 * h) + ")";
-    headline.style.filter = h > 0 && h < 1 ? "blur(" + h * 14 + "px)" : "none";
-    captions.forEach((el) => layer(el, 1 - segment(p, 0.02, 0.08)));
-    tokens.forEach((el, i) => {
-      layer(el, 1 - f);
-      el.style.transform =
-        "translate(" +
-        (i ? 70 : -21) * f +
-        "vw," +
-        (i ? 33 : -36) * f +
-        "vh) scale(" +
-        (1 + f * f * 2) +
-        ")";
-    });
-    const vi = segment(p, 0.16, 0.27),
-      vo = segment(p, 0.34, 0.42);
-    layer(vision, vi * (1 - vo));
-    if (vi > 0 && vo < 1)
-      words.forEach((word, i) => {
-        const k = clamp(vi * 1.6 - i * 0.08);
-        word.style.opacity = String(k * (1 - vo));
-        word.style.filter =
-          k === 1 && !vo ? "none" : "blur(" + ((1 - k) * 12 + vo * 14) + "px)";
-        word.style.transform = "translateY(" + ((1 - k) * 30 - vo * 60) + "px)";
-      });
-    const ai = segment(p, 0.45, 0.55),
-      ao = segment(p, 0.63, 0.68);
-    layer(intelligence, ai * (1 - ao));
-    if (ai > 0 && ao < 1) {
-      explanation.forEach((word, i) => {
-        const k = clamp(ai * 2.2 - (i / explanation.length) * 1.2);
-        word.style.opacity = String(0.15 + 0.85 * k);
-        word.style.filter = k === 1 ? "none" : "blur(" + (1 - k) * 6 + "px)";
-      });
-      spots.forEach((spot, i) => {
-        const amount = segment(p, 0.49 + i * 0.02, 0.53 + i * 0.02) * (1 - ao);
-        spot.style.transform = "scale(" + amount + ")";
-        spot.inert = amount < 0.1;
+    if (first || (changed && low < 0.2)) {
+      layer(headline, 1 - h);
+      headline.style.transform =
+        "translateY(" + -80 * h + "px) scale(" + (1 + 0.12 * h) + ")";
+      headline.style.filter =
+        h > 0 && h < 1 ? "blur(" + h * 14 + "px)" : "none";
+      captions.forEach((el) => layer(el, 1 - segment(p, 0.02, 0.08)));
+      tokens.forEach((el, i) => {
+        layer(el, 1 - f);
+        el.style.transform =
+          "translate(" +
+          (i ? 70 : -21) * f +
+          "vw," +
+          (i ? 33 : -36) * f +
+          "vh) scale(" +
+          (1 + f * f * 2) +
+          ")";
       });
     }
-    layer(analytics, segment(p, 0.72, 0.82));
-    glass.style.transform =
-      "perspective(1000px) translateY(" +
-      (1 - ease(segment(p, 0.74, 0.86))) * 60 +
-      "px) rotateY(" +
-      x * 8 +
-      "deg)";
-    const value = "$" + money.format(Math.round(82420 * segment(p, 0.76, 0.9)));
-    if (number.textContent !== value) number.textContent = value;
-    spark.style.strokeDashoffset = String(1 - segment(p, 0.77, 0.92));
-    features.forEach((row, i) => {
-      const k = ease(segment(p, 0.76 + i * 0.025, 0.82 + i * 0.025));
-      row.style.opacity = String(k);
-      row.style.transform = "translateX(" + (1 - k) * 40 + "px)";
-      row.inert = k < 0.1;
-    });
-    meter.style.transform = "scaleX(" + p + ")";
+    if (first || (changed && high > 0.16 && low < 0.42)) {
+      const vi = segment(p, 0.16, 0.27),
+        vo = segment(p, 0.34, 0.42);
+      layer(vision, vi * (1 - vo));
+      if (vi > 0 && vo < 1)
+        words.forEach((word, i) => {
+          const k = clamp(vi * 1.6 - i * 0.08);
+          word.style.opacity = String(k * (1 - vo));
+          word.style.filter =
+            k === 1 && !vo
+              ? "none"
+              : "blur(" + ((1 - k) * 12 + vo * 14) + "px)";
+          word.style.transform =
+            "translateY(" + ((1 - k) * 30 - vo * 60) + "px)";
+        });
+    }
+    if (first || (changed && high > 0.45 && low < 0.68)) {
+      const ai = segment(p, 0.45, 0.55),
+        ao = segment(p, 0.63, 0.68);
+      layer(intelligence, ai * (1 - ao));
+      if (ai > 0 && ao < 1) {
+        explanation.forEach((word, i) => {
+          const k = clamp(ai * 2.2 - (i / explanation.length) * 1.2);
+          word.style.opacity = String(0.15 + 0.85 * k);
+          word.style.filter = k === 1 ? "none" : "blur(" + (1 - k) * 6 + "px)";
+        });
+        spots.forEach((spot, i) => {
+          const amount =
+            segment(p, 0.49 + i * 0.02, 0.53 + i * 0.02) * (1 - ao);
+          spot.style.transform = "scale(" + amount + ")";
+          spot.inert = amount < 0.1;
+        });
+      }
+    }
+    if (first || high > 0.72) {
+      layer(analytics, segment(p, 0.72, 0.82));
+      glass.style.transform =
+        "perspective(1000px) translateY(" +
+        (1 - ease(segment(p, 0.74, 0.86))) * 60 +
+        "px) rotateY(" +
+        x * 8 +
+        "deg)";
+      if (changed) {
+        const value =
+          "$" + money.format(Math.round(82420 * segment(p, 0.76, 0.9)));
+        if (number.textContent !== value) number.textContent = value;
+        spark.style.strokeDashoffset = String(1 - segment(p, 0.77, 0.92));
+        features.forEach((row, i) => {
+          const k = ease(segment(p, 0.76 + i * 0.025, 0.82 + i * 0.025));
+          row.style.opacity = String(k);
+          row.style.transform = "translateX(" + (1 - k) * 40 + "px)";
+          row.inert = k < 0.1;
+        });
+      }
+    }
+    if (changed) meter.style.transform = "scaleX(" + p + ")";
   }
   function mark(index: number) {
     if (active === index) return;
@@ -140,9 +163,12 @@ function install(root: HTMLElement) {
       x = mx;
       y = my;
     }
+    // Finish geometry reads before changing styles or counter text.
+    const inSolutions =
+      solutions.getBoundingClientRect().top < innerHeight * 0.55;
     paint(progress);
     mark(
-      solutions.getBoundingClientRect().top < innerHeight * 0.55
+      inSolutions
         ? 4
         : progress < 0.16
           ? 0
@@ -191,6 +217,7 @@ function install(root: HTMLElement) {
     } else {
       scroll();
       progress = goal;
+      previous = -1;
       paint(progress);
     }
   }
